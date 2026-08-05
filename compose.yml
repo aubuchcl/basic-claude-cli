@@ -1,0 +1,18 @@
+services:
+  claude:
+    build: .
+    image: claude-code:local
+    environment:
+      # Either an API key, or leave unset and use `claude login` with the
+      # persisted volume below.
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+    volumes:
+      # Persist auth + MCP server config between runs.
+      - claude-config:/home/node/.claude
+      # Your project / anything you want Claude to see.
+      - ./workspace:/workspace
+    stdin_open: true
+    tty: true
+
+volumes:
+  claude-config:
